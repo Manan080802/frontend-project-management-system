@@ -1,23 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import ProductContainer from "./components/prodcut/ProductContainer";
+import OrderContainer from "./components/orders/OrderContainer";
+import TaxContainer from "./components/tax/TaxContainer";
 
 function App() {
+  const appRouter = createBrowserRouter([
+    {
+      path: "/",
+      element: <ProductContainer></ProductContainer>,
+    },
+    {
+      path: "/tax",
+      element: <TaxContainer></TaxContainer>,
+    },
+    {
+      path: "/order",
+      element: <OrderContainer></OrderContainer>,
+    },
+  ]);
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <RouterProvider router={appRouter}>
+        <Outlet></Outlet>
+      </RouterProvider>
     </div>
   );
 }
